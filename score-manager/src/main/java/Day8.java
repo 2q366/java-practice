@@ -67,7 +67,7 @@ public class Day8 {
         if (n > 0) {
             if (n > 10) System.out.println("大于10");
         }
-        else System.out.println("0~10之间");
+        else System.out.println("负数");
         // TODO: 然后加一对大括号把内层 if（含 else）包起来，再跑一次，看结果变不变
     }
 }
