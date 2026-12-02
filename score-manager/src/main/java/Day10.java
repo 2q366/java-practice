@@ -118,6 +118,7 @@ public class Day10 {
                         break;
                     default:
                         System.out.printf("%.2f", (double) a / b);
+                        System.out.println();
                         break;
                 }
             }
@@ -137,9 +138,8 @@ public class Day10 {
         int score = sc.nextInt();
 
         // TODO 题4：调用两个方法，把结果打印出来
-        System.out.println("if 版：");//这里写成System.out.println("switch 版：" + gradeBySwitch(score));结果会在字符串上面一行
-        System.out.println(gradeByIf(score));
-        System.out.println("switch 版：");
+        System.out.println("if 版：" + gradeByIf(score));
+        System.out.println("switch 版(有BUG)：");
         System.out.println(gradeBySwitch(score));
 
         sc.close();
@@ -153,26 +153,25 @@ public class Day10 {
     static String gradeByIf(int score) {
         // TODO 题4-a：用 if-else if 写
         if (score < 0 || score > 100) {
-            System.out.println("分数不合法");
+            return "分数不合法";
         } else if (score >= 90) {
-            System.out.println("A");
+            return "A";
         } else if (score >= 80) {
-            System.out.println("B");
+            return "B";
         } else if (score >= 70) {
-            System.out.println("C");
+            return "C";
         } else if (score >= 60) {
-            System.out.println("D");
+            return "D";
         } else {
-            System.out.println("E");
+            return "E";
         }
-        return "";
     }
 
     static String gradeBySwitch(int score) {
         // TODO 题4-b：用 switch 写
         // 提示：switch (score / 10) —— 100 会变成 10，要注意这个边界
-        switch (score / 10) {//判断-9~-1和101~109结果是错的
-            case 9, 10 -> System.out.println("A");
+        switch (score / 10) {//有BUG，判断-9~-1和101~109结果是错的
+            case 9, 10 -> System.out.println("A");//这个写法不能直接在后面加return
             case 8 -> System.out.println("B");
             case 7 -> System.out.println("C");
             case 6 -> System.out.println("D");

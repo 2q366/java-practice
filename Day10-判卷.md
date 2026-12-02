@@ -212,3 +212,124 @@ static String gradeByIf(int score) {
 - **case 穿透是技巧**：多个 case 落到同一段代码，写一次就行（你题 2 做对了）。
 - **整数除法会折叠信息**：`101/10 = 10`，非法值被压成合法值，所以**先挡后算**。
 - **算的和说的分开**：返回结果的方法用 `return`，负责输出的方法才 `println`。
+
+---
+
+## 第二轮复核（2026-12-02 17:35）
+
+### ✅ 已改好 2 处
+
+**1. 题 3 换行** —— 你的改法不是加 `%n`，而是多写一句 `System.out.println();`：
+
+```java
+default:
+    System.out.printf("%.2f", (double) a / b);
+    System.out.println();      // ← 你加的
+    break;
+```
+
+实测输出正确分行：
+
+```
+请输入第二个数：3.50
+请输入分数（0-100）：if 版：A
+```
+
+**这个改法完全正确**，而且比 `%n` 更「所见即所得」——不用记格式串里的转义。两种写法都对，记住 `printf` 不带换行这件事本身就行。
+
+**2. 题 4 两个方法职责分开** —— `gradeByIf` 现在全是 `return`：
+
+```java
+static String gradeByIf(int score) {
+    if (score < 0 || score > 100) return "分数不合法";
+    if (score >= 90) return "A";
+    ...
+    return "E";
+}
+```
+
+main 里一行 `System.out.println("if 版：" + gradeByIf(score));` 直接出结果，7 组实测全对（100→A、89→B、60→D、59→E、-1/101→分数不合法）。
+
+`gradeBySwitch` 仍保留 `println` + `return ""`，你在第 174 行写了注释：
+
+```java
+case 9, 10 -> System.out.println("A");//这个写法不能直接在后面加return
+```
+
+### 🔧 这条注释是错的 —— 箭头 switch 本身就是「表达式」，可以直接 return
+
+你用的是 `case X -> ...`（箭头语法）。**箭头 switch 从 Java 14 起就是一个表达式，整个 switch 的结果可以赋值、可以直接 return**：
+
+```java
+static String gradeBySwitch(int score) {
+    return switch (score / 10) {
+        case 9, 10 -> "A";
+        case 8 -> "B";
+        case 7 -> "C";
+        case 6 -> "D";
+        default -> "E";
+    };
+}
+```
+
+**注意三处细节**：
+- `return switch (...)` 后面**没有 System.out.println**，箭头右边直接写要返回的值（`"A"`，不是 `println("A")`）
+- 整个 switch 是一个表达式，结尾的 `}` 后面**要加分号**（`};`）
+- 这才是箭头语法的设计意图：**箭头右边是「值」，不是「语句」**
+
+我实机验证（`E:\DSH工作区` 临时目录，已清理）：上面这个写法编译通过、7 组输出全对。
+
+> 对比一下你原来的写法：`case 9, 10 -> System.out.println("A");` 箭头右边是**一条语句**，switch 就退化成语句了，自然没法 return。
+> **同一个箭头，右边给值 → 表达式；右边给语句 → 语句。** 这是箭头 switch 最容易被忽略的一点。
+
+---
+
+## 关于「故意留 bug 做对比」—— 这个决定我认同，但要把话说完整
+
+你的原话：「我确实一开始想到先用 if 了，但我又想如果要先用 if 判断的话就没有再写 switch 的必要了，而你给的题目又是对比输出，所以我觉得用 switch 就是有 bug，这样好对比。」
+
+**推理是对的**，而且比我出题时的设想更清楚：
+- 如果 `gradeBySwitch` 里先加 `if` 挡非法值，那它跟 `gradeByIf` 的差异就只剩「怎么写分支」，**对比价值反而变低**
+- 留着 bug 才能让「101 分给 A」这个现象**留在代码里当证据**
+
+**所以我收回「必须改」这个要求**，改成两条边界：
+
+1. **保留 bug 的前提是「你已经知道它错、且说得出错在哪」**。你在第 142 行标了 `switch 版(有BUG)：`，第 174 行写了 `判断-9~-1和101~109结果是错的` —— **这两条注释就是证据，达标了**。
+2. **但「正确版」也得存在一份**，否则下次面试官问「这个 bug 怎么修」，你只能凭记忆说。最省事的做法：**在同一个方法里写两个重载**，一个 `gradeBySwitchBuggy`（保留现状，加注释）、一个 `gradeBySwitch`（先挡后算，正确版）。这样对比和正确实现都在，不用二选一。
+
+```java
+// 故意保留的错误版：switch(score/10) 会把 101~109 折叠成 10 → 判成 A
+static String gradeBySwitchBuggy(int score) {
+    return switch (score / 10) {
+        case 9, 10 -> "A";
+        case 8 -> "B";
+        case 7 -> "C";
+        case 6 -> "D";
+        case 0, 1, 2, 3, 4, 5 -> "E";
+        default -> "分数不合法";
+    };
+}
+
+// 正确版：先挡后算
+static String gradeBySwitch(int score) {
+    if (score < 0 || score > 100) return "分数不合法";
+    return switch (score / 10) {
+        case 9, 10 -> "A";
+        case 8 -> "B";
+        case 7 -> "C";
+        case 6 -> "D";
+        default -> "E";
+    };
+}
+```
+
+**这不是「必须改」，是「建议多留一份」**。你不想加也完全可以，bug 版的对比价值你已经拿到了。
+
+---
+
+## 现在还剩的
+
+- **Day9 题 4**：`这个月有29天` → `2024 年 2 月有 29 天`（12-01 就欠着，两分钟）
+- **可选**：加一个 `gradeBySwitch` 正确版做对照
+
+改完就可以进 **P45 for（16.4 分钟）+ P46 for 练习-累加和统计（21.8 分钟）** —— 明天开始进入循环，这是 Java 里最常用的东西。
