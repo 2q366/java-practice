@@ -139,8 +139,7 @@ public class Day10 {
 
         // TODO 题4：调用两个方法，把结果打印出来
         System.out.println("if 版：" + gradeByIf(score));
-        System.out.println("switch 版(有BUG)：");
-        System.out.println(gradeBySwitch(score));
+        System.out.println("switch 版(有BUG)：" + gradeBySwitch(score));
 
         sc.close();
     }
@@ -171,13 +170,24 @@ public class Day10 {
         // TODO 题4-b：用 switch 写
         // 提示：switch (score / 10) —— 100 会变成 10，要注意这个边界
         switch (score / 10) {//有BUG，判断-9~-1和101~109结果是错的
-            case 9, 10 -> System.out.println("A");//这个写法不能直接在后面加return
-            case 8 -> System.out.println("B");
-            case 7 -> System.out.println("C");
-            case 6 -> System.out.println("D");
-            case 0, 1, 2, 3, 4, 5 -> System.out.println("E");
-            default -> System.out.println("分数不合法");
+            case 9, 10 -> {
+                return "A";
+            }
+            case 8 -> {
+                return "B";
+            }
+            case 7 -> {
+                return "C";
+            }
+            case 6 -> {
+                return "D";
+            }
+            case 0, 1, 2, 3, 4, 5 -> {
+                return "E";
+            }
+            default -> {
+                return  "分数不合法";
+            }
         }
-        return "";
     }
 }

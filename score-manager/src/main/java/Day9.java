@@ -106,15 +106,15 @@ public class Day9 {
         // TODO 题4：先用 if-else if 判月份大类，2 月里再嵌一个闰年判断
         // 嵌套的时候记得加缩进，不然自己都看不懂
         if (month == 4 || month == 6 || month == 9 || month == 11) {
-            System.out.println("这个月有30天");
+            System.out.println(year + "年" + month + "月有30天");
         } else if (month == 2) {
             if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
-                System.out.println("这个月有29天");
+                System.out.println(year + "年2月有29天");
             }else {
-                System.out.println("这个月有28天");
+                System.out.println(year + "年2月有28天");
             }
         }else {
-            System.out.println("这个月有31天");
+            System.out.println(year + "年" + month + "月有31天");
         }
 
 
