@@ -29,8 +29,13 @@ public class day8Lianxi {
         boolean green = true;
         boolean yellow = false;
         boolean red = false;
-        if (green) System.out.println("前行");
-        if (yellow) System.out.println("减速");
-        if (red) System.out.println("停止");
+        if (green) {
+            System.out.println("前行");
+        } else if (yellow) {
+            System.out.println("减速");
+        } else if (red) {
+            System.out.println("停止");
+        }
+
     }
 }
