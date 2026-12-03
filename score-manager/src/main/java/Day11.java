@@ -1,7 +1,6 @@
 /**
  * W2 第 4 天 · 2026-12-03（周四）
  * 主题：for 循环 + 累加 / 统计
- *
  * 写之前先看 阶段1-W2-Day4.md，必测数据在里面。
  * 每写完一题就编译运行一次，别四题都写完再跑。
  */
@@ -17,6 +16,11 @@ public class Day11 {
         // ============================================================
 
         // TODO 题1：写 for
+        int sum = 0;
+        for (int i = 1; i <= 100; i++) {
+            sum += i;
+        }
+        System.out.println(sum);
 
         // ============================================================
         // 题 2 · 统计个数（for + 计数器）
@@ -26,6 +30,16 @@ public class Day11 {
         // ============================================================
 
         // TODO 题2：写 for + if + count
+        int count = 0;
+        System.out.print("1~100能被7整除的有：");
+        for (int i = 1; i < 100; i++) {
+            if (i % 7 == 0) {
+                count++;
+                System.out.print(i + " ");
+            }
+        }
+        System.out.println();
+        System.out.println("1~100能被7整除的有" + count + "个");
 
         // ============================================================
         // 题 3 · 求最大值和最小值（for + 擂台法）
@@ -36,6 +50,19 @@ public class Day11 {
         //       （想想：如果数组全是负数，用 0 初始化会怎样？）
         // ============================================================
         int[] scores = {85, 92, 78, 60, 99, 45};
+        int max = scores[0];
+        for (int i : scores) {
+            if (max < i) {
+                max = i;
+            }
+        }
+        int min = scores[0];
+        for (int i : scores) {
+            if (min > i) {
+                min = i;
+            }
+        }
+        System.out.println("最大值为：" + max + " 最小值为：" + min);
 
         // TODO 题3：写擂台法
 
@@ -60,6 +87,8 @@ public class Day11 {
         // TODO 题4：调用两个方法
         // printTriangle();
         // printInverted();
+        printTriangle();
+        printInverted();
     }
 
     // ================================================================
@@ -68,9 +97,21 @@ public class Day11 {
 
     static void printTriangle() {
         // TODO：5 行正三角
+        for (int i = 1; i <= 5; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
     }
 
     static void printInverted() {
         // TODO：5 行倒三角
+        for (int i = 5; i >= 1; i--) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
     }
 }
