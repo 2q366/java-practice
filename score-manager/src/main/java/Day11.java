@@ -15,7 +15,6 @@ public class Day11 {
         // 要求：必须用循环一个一个加，不许写 (1+100)*100/2
         // ============================================================
 
-        // TODO 题1：写 for
         int sum = 0;
         for (int i = 1; i <= 100; i++) {
             sum += i;
@@ -29,10 +28,9 @@ public class Day11 {
         // 提示：两个变量——一个数个数 int count = 0;
         // ============================================================
 
-        // TODO 题2：写 for + if + count
         int count = 0;
         System.out.print("1~100能被7整除的有：");
-        for (int i = 1; i < 100; i++) {
+        for (int i = 1; i <= 100; i++) {
             if (i % 7 == 0) {
                 count++;
                 System.out.print(i + " ");
@@ -49,6 +47,7 @@ public class Day11 {
         //       擂台变量必须初始化成 scores[0]，不能用 0
         //       （想想：如果数组全是负数，用 0 初始化会怎样？）
         // ============================================================
+
         int[] scores = {85, 92, 78, 60, 99, 45};
         int max = scores[0];
         for (int i : scores) {
@@ -63,8 +62,6 @@ public class Day11 {
             }
         }
         System.out.println("最大值为：" + max + " 最小值为：" + min);
-
-        // TODO 题3：写擂台法
 
         // ============================================================
         // 题 4 · 打印图形（for 嵌套，用方法包起来）
@@ -84,9 +81,6 @@ public class Day11 {
         //       在 main 里各调一次
         // ============================================================
 
-        // TODO 题4：调用两个方法
-        // printTriangle();
-        // printInverted();
         printTriangle();
         printInverted();
     }
@@ -96,7 +90,6 @@ public class Day11 {
     // ================================================================
 
     static void printTriangle() {
-        // TODO：5 行正三角
         for (int i = 1; i <= 5; i++) {
             for (int j = 1; j <= i; j++) {
                 System.out.print("*");
@@ -106,7 +99,6 @@ public class Day11 {
     }
 
     static void printInverted() {
-        // TODO：5 行倒三角
         for (int i = 5; i >= 1; i--) {
             for (int j = 1; j <= i; j++) {
                 System.out.print("*");
