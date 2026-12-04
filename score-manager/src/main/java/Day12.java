@@ -71,7 +71,7 @@ public class Day12 {
         } else {
             int sum = 0;
             int temp = shu;
-            while (shu % 10 != 0) {
+            while (shu != 0) {
                 int ge = shu % 10;
                 shu = shu / 10;
                 sum = sum * 10 + ge;
