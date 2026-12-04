@@ -1,7 +1,8 @@
+import java.util.Scanner;
+
 /**
  * W2 第 5 天 · 2026-12-04（周五）
  * 主题：while / do-while + 第一次碰力扣题
- *
  * 写之前先看 阶段1-W2-Day5.md，必测数据在里面。
  * 每写完一题就编译运行一次，别四题都写完再跑。
  */
@@ -16,7 +17,7 @@ public class Day12 {
         // 写完在旁边注释：while 的三段分别写在哪
         // ============================================================
 
-        // TODO 题1：写 while 版求和
+        System.out.println(sumByWhile());
 
         // ============================================================
         // 题 2 · 数位数（while 的经典场景）
@@ -25,8 +26,19 @@ public class Day12 {
         // 提示：while (n > 0) 遇到 0 时一次都不进循环
         // ============================================================
 
-        // TODO 题2：写数位数
-        // 提示：可以先单独处理 n == 0 的情况
+        Scanner sc = new Scanner(System.in);
+        System.out.print("请输入一个整数：");
+        int x = sc.nextInt();
+        if (x == 0) {
+            System.out.println("它是" + 1 + "位数");
+        } else {
+            int count = 0;
+            while (x != 0) {
+                x = x / 10;
+                count++;
+            }
+            System.out.println("它是" + count + "位数");
+        }
 
         // ============================================================
         // 题 3 · 各位相加（力扣 258，用 do-while）
@@ -35,7 +47,14 @@ public class Day12 {
         // 要求：用 do-while 写外层（"至少加一次"正好符合 do-while）
         // ============================================================
 
-        // TODO 题3：写各位相加
+        System.out.print("请输入一个整数：");
+        int number = sc.nextInt();
+        while (number / 10 != 0) {
+            int ge = number % 10;
+            number = number / 10;
+            number = number + ge;
+        }
+        System.out.println(number);
 
         // ============================================================
         // 题 4 · 回文数（力扣 9）
@@ -45,7 +64,20 @@ public class Day12 {
         // 思路：while 一位位拆出来，拼成"倒过来的数"，和原数比
         // ============================================================
 
-        // TODO 题4：写回文数判断
+        System.out.print("请输入一个整数：");
+        int shu = sc.nextInt();
+        if (shu < 0) {
+            System.out.println("false");
+        } else {
+            int sum = 0;
+            int temp = shu;
+            while (shu % 10 != 0) {
+                int ge = shu % 10;
+                shu = shu / 10;
+                sum = sum * 10 + ge;
+            }
+            System.out.println(sum == temp);
+        }
     }
 
     // ================================================================
@@ -57,4 +89,13 @@ public class Day12 {
     //   static boolean isPalindrome(int n) { ... }
     // 这样能反复用不同输入测，不用改代码重跑。
     // ================================================================
+    static int sumByWhile() {
+        int num = 0;
+        int i = 1;//初始化语句
+        while (i <= 100) {//条件判断语句
+            num = num + i;//循环语句
+            i = i + 1;//条件控制语句
+        }
+        return num;
+    }
 }
