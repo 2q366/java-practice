@@ -11,6 +11,7 @@ import java.util.Scanner;
 public class Day13 {
 
     public static void main(String[] args) {
+
         System.out.println("=== 题1 猜数字 ===");
         guessNumber();
 
@@ -122,7 +123,7 @@ public class Day13 {
         if (count == 0) {
             System.out.println("无合法成绩。");
         } else {
-            System.out.println("合法成绩" + count + "个，平均成绩为：" + ((double)sum / count));
+            System.out.printf("合法成绩" + count + "个，平均成绩为：%.2f", ((double)sum / count));
         }
         sc.close();
     }
