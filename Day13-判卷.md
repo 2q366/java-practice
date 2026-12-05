@@ -1,7 +1,7 @@
 # Day13 判卷 · W2 第 6 天（2026-12-05 周六）
 
 > 编译：`javac -encoding UTF-8 -Xlint:all` → **零错误零警告** ✅
-> 实机跑过每一题。结论：**3 题对、1 题没写，另有 3 处问题——其中 2 处是我的锅。**
+> 实机跑过每一题。结论：**3 题对、1 题没写；其中 3 处是我的锅，1 处是我上一版判错了（你反驳得对）。**
 
 ---
 
@@ -13,7 +13,7 @@
 | 题2 逢七过 | ✅ 满分 | **过=30 数=70**，与标准答案一字不差 |
 | 题3-a plainBreak | 🟡 对，但和标准答案不同 | 多打了 `22`，原因见下（不算错） |
 | 题3-b labeledBreak | ❌ 没写 | **这题是我超纲了，不是你偷懒** |
-| 题4 成绩统计 | 🟡 两个问题 | ①输出 84 不是 84.33 ②整个程序跑必崩 |
+| 题4 成绩统计 | 🟡 一个真问题 | ①`(double)sum/count` 已改对 ✅ ②但没格式化，输出 15 位小数 ③Scanner 崩溃只在「一次性输入」时出现（见下，我上一版说错了） |
 
 ---
 
@@ -136,15 +136,42 @@ printf("%.2f")    = 84.33
 System.out.printf("合法成绩%d个，平均成绩为：%.2f%n", count, (double) sum / count);
 ```
 
-### 问题 2：整个程序跑必崩（这个更要紧）
+### 问题 2（已修正结论）：不是「必崩」，是「输入方式决定崩不崩」
 
-你单独跑题4 是好的（输出 84），但 `main` 从头跑到尾会崩：
+> ⚠️ **我上一版判卷写「整个 main 从头跑必崩」，这句话错了。你反驳得对。**
+> 我在管道里喂数据才崩，你在 IDEA 控制台一行一行敲不崩。**同一个程序，两种结果**——我把「我的测试方式会崩」说成了「程序必崩」。
+
+**真相：崩不崩取决于输入是「一行一行到」还是「一次性到」。**
+
+| 输入方式 | 结果 |
+|---|---|
+| IDEA 控制台一行一行敲（你平时） | ✅ 正常 |
+| 一次性全灌 / 重定向 `< input.txt` / 在线评测 | ❌ `NoSuchElementException` |
+| 把 `42` 和 5 个成绩一起粘贴 | ❌ 崩 |
+
+我扫了一遍输入间隔，阈值很清晰（每种跑 5 次）：
 
 ```
-=== 题4 成绩统计 ===
-请输入第1个成绩：
-Exception in thread "main" java.util.NoSuchElementException
-    at Day13.scoreStat(Day13.java:111)
+间隔 0.005s : 崩崩崩崩崩
+间隔 0.01s  : 崩崩崩崩崩
+间隔 0.02s  : 崩崩崩崩崩
+间隔 0.03s  : 好好好好好   ← 从这开始就正常了
+间隔 0.05s  : 好好好好好
+```
+
+**为什么**：`new Scanner(System.in)` 一创建就会把底层流**整块读进自己的缓冲区**。第一个 Scanner（题1 那个）在 `while(true)` 里一口气把「42 + 后面 5 个成绩」全读进自己的肚子，它只用了 42，剩下 5 个就跟着它一起被丢掉了。第二个 Scanner 再去读 `System.in` 时，流已经空了 → 崩。
+
+我实测给你看（这是最能说明问题的一组）：
+
+```
+两个独立 Scanner，一次性灌 8 个数：
+  first 读到 1 / 2 / 3
+  first 只读了 3 个就返回了
+  second 读到 0 个        ← 剩下 5 个凭空消失
+
+同样 8 个数，逐行 0.15 秒喂：
+  first 读到 1 / 2 / 3
+  second 读到 4 / 5 / 6 / 7 / 8   ← 全对
 ```
 
 **原因**：`guessNumber()` 里那个 Scanner 把输入流**整段缓冲**了，`scoreStat()` 再新建的 Scanner 拿不到任何东西。
@@ -155,9 +182,30 @@ Exception in thread "main" java.util.NoSuchElementException
 共用一个传参：    first 读完 3 个 → second 读到: 4
 ```
 
-**修法**：就是上面「锅 1」那个——main 建一个 Scanner，当参数传进去。
+**修法**：就是上面「锅 1」那个——main 建一个 Scanner，当参数传进去。我改了一份验证过：
 
-> 这条比「84 vs 84.33」重要。因为**明天验收时你只会写一个方法**，不会遇到；但以后写多方法程序，这个坑一定会撞。记住一句话：**`System.in` 全程序只有一个，Scanner 也只该有一个。**
+```java
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);   // 只建这一个
+    guessNumber(sc);
+    scorePass(sc);
+    scoreStat(sc);
+    sc.close();                            // 全部用完才关
+}
+static void guessNumber(Scanner sc) { ... }   // 参数接，不再 new
+static void scoreStat(Scanner sc)  { ... }
+```
+
+实测对比（同样 `java Xxx < input.txt`）：
+
+```
+你的版本：Exception in thread "main" java.util.NoSuchElementException
+改后版本：合法成绩3个，平均成绩为：84.33333333333333
+```
+
+> **为什么这条对你特别重要**：2027 秋招笔试全是在线评测（OJ），OJ 就是把测试数据**重定向到 stdin** 的。你在 IDEA 里怎么点都对，一交上去就 RE（Runtime Error）。这不是「以后可能会撞」，是「笔试一定会撞」。
+>
+> 记住一句话：**`System.in` 全程序只有一个，Scanner 也只该有一个。**
 
 ---
 

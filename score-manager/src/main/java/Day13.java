@@ -77,10 +77,10 @@ public class Day13 {
         System.out.print("plainBreak   → ");
         for (int i = 1; i <= 3; i++) {
             for (int j = 1; j <= 3; j++) {
-                System.out.print(i + "" + j + " ");
                 if (i * j == 4) {
                     break;
                 }
+                System.out.print(i + "" + j + " ");
             }
         }
         System.out.println();
@@ -122,7 +122,7 @@ public class Day13 {
         if (count == 0) {
             System.out.println("无合法成绩。");
         } else {
-            System.out.println("合法成绩" + count + "个，平均成绩为：" + (sum / count));
+            System.out.println("合法成绩" + count + "个，平均成绩为：" + ((double)sum / count));
         }
         sc.close();
     }
