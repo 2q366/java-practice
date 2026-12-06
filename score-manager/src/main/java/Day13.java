@@ -11,9 +11,10 @@ import java.util.Scanner;
 public class Day13 {
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
         System.out.println("=== 题1 猜数字 ===");
-        guessNumber();
+        guessNumber(sc);
 
         System.out.println();
         System.out.println("=== 题2 逢七过 ===");
@@ -26,14 +27,15 @@ public class Day13 {
 
         System.out.println();
         System.out.println("=== 题4 成绩统计 ===");
-        scoreStat();
+        scoreStat(sc);
+
+        sc.close();
     }
 
     /**
      * 题1：心里想 42，让用户猜。用 while (true) + break 退出。
      */
-    static void guessNumber() {
-        Scanner sc = new Scanner(System.in);
+    static void guessNumber(Scanner sc) {
         int answer = 42;
         int count = 0;
 
@@ -101,8 +103,7 @@ public class Day13 {
      * 题4：读 5 个成绩，非法（<0 或 >100）的跳过并提示，合法的算平均分。
      * 输出格式：合法成绩 N 个，平均分 XX.XX
      */
-    static void scoreStat() {
-        Scanner sc = new Scanner(System.in);
+    static void scoreStat(Scanner sc) {
         int sum = 0;
         int count = 0;
 
@@ -125,6 +126,5 @@ public class Day13 {
         } else {
             System.out.printf("合法成绩" + count + "个，平均成绩为：%.2f", ((double)sum / count));
         }
-        sc.close();
     }
 }
