@@ -1,6 +1,5 @@
 /**
  * 阶段 1 · W3 第 1 天（2026-12-07 周一）· 数组入门
- *
  * 用法：每个题写完后注释掉，再写下一题（你的习惯）。
  * 必查 4 件事（写完看一遍）：
  *   ① 需要小数的地方有没有发生整数除法？
@@ -73,9 +72,22 @@ public class Day14 {
         //int[] a ={1,2,3,4};
         //int[] a ={7};
         //int[] a ={};
-        for (int i = a.length - 1; i >= 0; i--) {
-            System.out.print(a[i] + " ");
-        }//单纯的数组反转不用循环嵌套，只要把数组从后往前打印就行
+        int temp;
+        for (int i = 0; i < a.length ; i++) {
+            temp = a[i];
+            a[i] = a[(a.length - 1) - i];
+            a[(a.length - 1) - i] = temp;
+            if (((a.length - 1) - i) == i){
+                break;
+            } else if (a.length % 2 == 0) {
+                if (((a.length - 1) - i) == (i + 1)){
+                    break;
+                }
+            }
+        }
+        for (int number : a){
+            System.out.print(number + " ");
+        }
 
         // 提示：i 从 0 往后、j 从 length-1 往前，交换到中间
         // 关键：循环条件 i < a.length / 2（不是 i < a.length，否则换回去了）
