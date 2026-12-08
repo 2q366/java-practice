@@ -42,7 +42,7 @@ public class Day15 {
         double[] arr1 = new double[3];//0.0
         boolean[] arr2 = new boolean[2];//false
         String[] arr3 = new String[3];//null
-        char[] arr4 = new char[2];//空格(\u0000)
+        char[] arr4 = new char[2];//\u0000
         System.out.println(arr4[1]);
         System.out.println(arr2[1]);
         System.out.println(arr3[1]);
@@ -96,15 +96,16 @@ public class Day15 {
         System.out.println();
         System.out.print("请输入一个数：");
         int number = sc.nextInt();
-        int count1 = 0;
-        for (int i : a) {
-            if (number == i) {
-                System.out.println("找到了在a[" + count1 + "]");
+        int count1 = -1;
+        for (int i = 0;i < a.length;i++) {
+            if (number == a[i]) {
+                count1 = i;
+                System.out.println("找到了在a[" + i + "]");
                 break;
-            }else {
-                System.out.println("-1");
             }
-            count1++;
+        }
+        if (count1 < 0) {
+            System.out.println("不存在，-1");
         }
     }
 }
