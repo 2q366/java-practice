@@ -50,7 +50,7 @@ public class Day17 {
         printMin(scores);    // → 最小值：43
         printAvg(scores);    // → 平均分：76.50
         printAll(scores);    // → 88 62 95 71 100 43
-        //printSum(scores);    // → 总和：459  这个和已经在计算平均数的时候计算过一次了，直接在计算平均分方法里输出和就行
+        printSum(scores);    // → 总和：459
 
         // 必测 3 组：
         //   {88,62,95,71,100,43} → 100 / 43 / 76.50 / 459
@@ -87,18 +87,18 @@ public class Day17 {
                 min = a[i];
             }
         }
-        System.out.println("最高分：" + min);
+        System.out.println("最低分：" + min);
     }
 
 
     static void printAvg(int[] a) {
-        // 求和 → (double) sum / a.length → printf("%.2f")
         int sum = 0;
         for (int i : a) {
             sum = sum + i;
         }
         double avg = (double) sum / a.length;
-        System.out.printf("和为：" + sum + "  平均分为：%.2f", avg);
+        //System.out.printf("和为：%d  平均分为：%.2f", sum,avg);
+        System.out.printf("平均分为：%.2f", avg);
         System.out.println();
     }
 
@@ -110,11 +110,11 @@ public class Day17 {
         System.out.println();
     }
 
-    /*static void printSum(int[] a) {
+    static void printSum(int[] a) {
         int sum = 0;
         for (int i : a) {
             sum = sum + i;
         }
         System.out.println("和为：" + sum);
-    }*/
+    }
 }
