@@ -43,9 +43,9 @@ public class Day17 {
 
 
         // ========== 新题 2：把数组题拆成方法（今天的核心）==========
-        //int[] scores = {88, 62, 95, 71, 100, 43};
+        int[] scores = {88, 62, 95, 71, 100, 43};
         //int[] scores = {5};
-        int[] scores = {-3,-10,-1};
+        //int[] scores = {-3,-10,-1};
         printMax(scores);    // → 最大值：100
         printMin(scores);    // → 最小值：43
         printAvg(scores);    // → 平均分：76.50
@@ -92,11 +92,11 @@ public class Day17 {
 
 
     static void printAvg(int[] a) {
-        int sum = 0;
+        /*int sum = 0;
         for (int i : a) {
             sum = sum + i;
-        }
-        double avg = (double) sum / a.length;
+        }*/
+        double avg = (double) printSum(a) / a.length;
         //System.out.printf("和为：%d  平均分为：%.2f", sum,avg);
         System.out.printf("平均分为：%.2f", avg);
         System.out.println();
@@ -110,11 +110,12 @@ public class Day17 {
         System.out.println();
     }
 
-    static void printSum(int[] a) {
+    static int printSum(int[] a) {
         int sum = 0;
         for (int i : a) {
             sum = sum + i;
         }
         System.out.println("和为：" + sum);
+        return sum;
     }
 }
