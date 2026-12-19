@@ -1,4 +1,4 @@
-class Student {
+/*class Student {
     String name;
     int age;
     double score;
@@ -114,4 +114,4 @@ public class W4Day5 {
         //2.在方法里直接用听局部变量的，想要用成员变量得加this.
         //3.this代表当前对象，因为写age = age的话相当于自己给自己赋值，没有意义，不写的话外面的值传不到里面来
     }
-}
+}*/
