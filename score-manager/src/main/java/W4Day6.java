@@ -1,4 +1,4 @@
-class Student {
+/*class Student {
     private String name;
     private int age;
     private double score;
@@ -105,4 +105,4 @@ public class W4Day6 {
         //2.因为自己写了带参构造后，系统自带的无参构造就没了
         //3.类名要见名知意；成员变量要用private修饰；至少提供两个构造方法，无参/全参；提供每一个成员变量的get/set方法，有其他方法也要补充
     }
-}
+}*/
