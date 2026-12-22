@@ -26,7 +26,7 @@ public class W5Day1 {
         p3.name = "猪妈妈";
         p3.weight = 30;
         Pig p4 = p3;
-        p4.weight = 100;//p3会变是因为两个对象是同一个地址值
+        p4.weight = 100;//p3会变是因为两个引用是同一个对象
         System.out.println(p3.name + " " + p3.weight + " " + p4.weight);//猪妈妈 100.0 100.0
 
         int a = 10;

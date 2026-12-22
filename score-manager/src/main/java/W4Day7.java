@@ -1,4 +1,4 @@
-class Student {
+/*class Student {
     private String name;
     private int age;
     private double score;
@@ -94,7 +94,7 @@ public class W4Day7 {
         }
     }
 
-    /*static int sumArr(int[][] a) {
+    static int sumArr(int[][] a) {
         int sum = 0;
         for (int i = 0; i < a.length; i++) {
             for (int j = 0; j < a[i].length; j++) {
@@ -102,7 +102,7 @@ public class W4Day7 {
             }
         }
         return sum;
-    }*/
+    }
 
     static int sumArr(int[][] a) {
         int sum = 0;
@@ -147,4 +147,4 @@ public class W4Day7 {
         }
         return "最高单月：" + max + "  位置：[" + count + "][" + count1 + "]";
     }
-}
+}*/
