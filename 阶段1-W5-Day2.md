@@ -151,8 +151,8 @@ java -Dstdout.encoding=UTF-8 -cp out\w5d2 W5Day2
 > 今日题单：`E:\DSH工作区\期末复习\题单\2026-12-22-题单.md`
 
 1. **DB 70 分钟**：SQL① CREATE TABLE 约束（主键/非空/检查/外键）+ 单表 SELECT、WHERE、ORDER BY。做题单第 1-5 题。
-2. **OS 20 分钟**：同步互斥——临界区四原则、P/V 语义、生产者-消费者模板。做题单第 6 题。
-3. **验收 10 分钟**（打勾）：☐ 自己写出 2 条单表 SQL ☐ 默写生产者-消费者 P/V。
+2. **OS 20 分钟**：线程与进程的比较（2.5.2 画圈重点）——4 点比较，做题单第 6 题。（原 P/V 题按老师画圈重点作废；完整 OS 重点见 `E:\DSH工作区\期末复习\OS-老师画圈重点.md`）
+3. **验收 10 分钟**（打勾）：☐ 自己写出 2 条单表 SQL ☐ 默写线程/进程 4 点比较。
 
 **头晕保底**：只背速看纸 20 分钟 + 闭卷小测 10 分钟，不学新内容。
 
@@ -161,4 +161,4 @@ java -Dstdout.encoding=UTF-8 -cp out\w5d2 W5Day2
 ## 四、本周预告
 
 - **12-28 数据库、12-29 操作系统**（考试日 Java 维持 30 分钟）。
-- **明天 W5 Day3（12-23 周三）**：Java 面向对象综合练习（P91 起）；期末：DB SQL② 多表 JOIN / 聚合 / GROUP BY + HAVING / UPDATE / DELETE；OS 死锁 + 银行家算法 1 题。
+- **明天 W5 Day3（12-23 周三）**：Java 面向对象综合练习（P91 起）；期末：DB SQL② 多表 JOIN / 聚合 / GROUP BY + HAVING / UPDATE / DELETE；OS **调度算法专练**（FCFS / SJF / HRRN / RR，计算必考）。
