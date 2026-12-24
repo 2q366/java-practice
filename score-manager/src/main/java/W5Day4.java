@@ -50,17 +50,16 @@ class Goods {
     }
 }
 
-class Cars {
-    Scanner sc = new Scanner(System.in);
+class Car {
     private String brand;
     private double price;
     private String color;
 
-    public Cars() {
+    public Car() {
 
     }
 
-    public Cars(String brand, double price, String color) {
+    public Car(String brand, double price, String color) {
         this.brand = brand;
         this.price = price;
         this.color = color;
@@ -103,9 +102,9 @@ public class W5Day4 {
         arr[2] = g3;
         print(arr);
 
-        Cars[] arr2 = new Cars[3];
+        Car[] arr2 = new Car[3];
         for (int i = 0; i < arr2.length; i++) {
-            Cars c = new Cars();
+            Car c = new Car();
             System.out.println("请输入第" + (i + 1) + "个品牌：");
             String brand = sc.next();
             c.setBrand(brand);
@@ -117,8 +116,8 @@ public class W5Day4 {
             c.setColor(color);
             arr2[i] = c;
         }
-        for (Cars i : arr2) {
-            System.out.println("第一辆车：" + i.getBrand() + " " + i.getPrice() + " " + i.getColor() + " ");
+        for (int i = 0;i < arr2.length;i++) {
+            System.out.println("第" + (i + 1) + "辆车：" + arr2[i].getBrand() + " " + arr2[i].getPrice() + " " + arr2[i].getColor() + " ");
         }
         // 复习 Q1：new Car[3] 只创建数组对象，3 个元素都是 null，Car 对象 0 个；每 new Car() 才建 1 个。
         // 复习 Q2：r1.attack(r2) 时 this 是 r1；参数 role 接收 r2 的地址值副本（Java 只有值传递），role 和 r2 指向同一个对象，所以改 role 的血量 main 里的 r2 也变。
