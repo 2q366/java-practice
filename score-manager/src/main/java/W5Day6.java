@@ -45,8 +45,8 @@ public class W5Day6 {
         Student s3 = new Student(3, "张三", 25);
         arr[0] = s1;
         arr[1] = s2;
-        //arr[2] = s3;
-        Student s4 = new Student(1, "李四", 26);
+        arr[2] = s3;
+        Student s4 = new Student(4, "李四", 26);
         boolean flag = contains(arr, s4);
         if (flag) {
             System.out.println("当前ID重复，请修改ID添加");
@@ -55,12 +55,41 @@ public class W5Day6 {
             if (count == arr.length) {
                 Student[] newArr = creatNewArr(arr);
                 newArr[count] = s4;
-                printArr(newArr);
+                arr = newArr;
+                printArr(arr);
             } else {
                 arr[count] = s4;
                 printArr(arr);
             }
         }
+        System.out.println();
+        int index = deleteID(arr,3);
+        if (index >= 0){
+            arr[index] = null;
+            printArr(arr);
+        }else {
+            System.out.println("当前ID不存在，删除失败");
+        }
+        System.out.println();
+        index = deleteID(arr,2);
+        if (index >= 0){
+            int newAge = arr[index].getAge() + 1;
+            arr[index].setAge(newAge);
+            printArr(arr);
+        }else {
+            System.out.println("当前ID不存在，修改失败");
+        }
+    }
+
+    static int deleteID(Student[] arr, int id) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != null){
+                if (arr[i].getId() == id){
+                    return i;
+                }
+            }
+        }
+        return -1;
     }
 
     static void printArr(Student[] arr) {

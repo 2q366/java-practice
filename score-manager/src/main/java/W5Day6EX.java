@@ -58,7 +58,7 @@ public class W5Day6EX {
         while (true) {
             int count = counts(shelf);
             if (count == shelf.length) {
-                System.out.println("添加失败：书架已满——" + incoming[count + 1].getTitle());
+                System.out.println("添加失败：书架已满——" + incoming[count + temp].getTitle());
                 temp++;
                 break;
             } else {
