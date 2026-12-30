@@ -20,3 +20,6 @@ Desktop.ini
 
 # ---- 临时 installers ----
 _installers/
+
+# ---- 离线 API 文档（体积大，不入库）----
+JDK21-API帮助文档/
